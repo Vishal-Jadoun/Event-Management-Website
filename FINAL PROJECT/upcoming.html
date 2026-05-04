@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upcoming Events – Chitkara University</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="top-bar">
+    Forms are out –
+    <a href="forms.html">Enquire Now</a>
+  </div>
+
+  <header>
+    <div class="info-bar">
+      <a class="campus" href="https://www.google.com/maps/place/Chitkara+University/@30.5160865,76.6572029,17z" target="_blank">Punjab Campus</a>
+      <a class="campus" href="https://www.google.com/maps/place/CHITKARA+UNIVERSITY,+BADDI/@30.8773385,76.8697595,17z" target="_blank">Baddi Campus</a>
+      <span class="portal">Student Clubs Portal</span>
+      <button class="btn" onclick="openLogin()">Login</button>
+    </div>
+    <div class="mainhead">
+      <img src="https://course.testpad.chitkara.edu.in/icons/chitkara.png" class="logo" alt="logo">
+      <div class="text">
+        <h1>CHITKARA UNIVERSITY</h1>
+        <p class="tagline">Explore Your Potential</p>
+        <p class="tag">Event Info and Management</p>
+        <p class="sub">All clubs &bull; All events &bull; One place</p>
+      </div>
+      <nav>
+        <ul id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="upcoming.html">Upcoming</a></li>
+          <li><a href="past.html">Past Events</a></li>
+          <li><a href="forms.html">Stall Forms</a></li>
+          <li><a href="https://www.chitkara.edu.in/" target="_blank">About</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- login modal -->
+  <div id="login-overlay" class="login-overlay">
+    <div class="login-box">
+      <button class="login-close" onclick="closeLogin()">&#10005;</button>
+      <h2>Student Login</h2>
+      <p>Enter your credentials to continue</p>
+      <input type="email" id="login-email" placeholder="Student Email" />
+      <input type="password" id="login-password" placeholder="Password" />
+      <button class="login-submit" onclick="doLogin()">Login</button>
+      <div id="login-error" class="login-error"></div>
+    </div>
+  </div>
+
+  <!-- hero-sm replaces inline style -->
+  <div class="hero hero-sm">
+    <h1 class="hero-page-title">Upcoming Events &amp; Hackathons</h1>
+    <p>Don't miss out. Register before seats fill up.</p>
+  </div>
+
+  <div class="filter-bar">
+    <span class="filter-label">Filter by:</span>
+    <button class="filter-btn active-filter" onclick="filterCards('all', this)">All</button>
+    <button class="filter-btn" onclick="filterCards('Hackathon', this)">Hackathon</button>
+    <button class="filter-btn" onclick="filterCards('Cultural', this)">Cultural</button>
+    <button class="filter-btn" onclick="filterCards('Gaming', this)">Gaming</button>
+    <button class="filter-btn" onclick="filterCards('Dance', this)">Dance Competition</button>
+  </div>
+
+  <section class="full-section">
+    <div class="event-grid" id="events-container">
+
+      <div class="event-card" data-category="Hackathon">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=500&q=60" alt="CodeQuest">
+        <div class="info">
+          <span class="tag">Hackathon</span>
+          <h3>CodeQuest 2026</h3>
+          <p>A 24-hour innovation marathon where engineering minds build tech solutions for future sustainability challenges.</p>
+          <p class="event-date-loc">📅 15 June 2026 &nbsp; 📍 Exploratorium</p>
+          <a href="forms.html" class="register-btn">Register Now →</a>
+          <a href="event-detail.html?id=codequest" class="card-link">View Details →</a>
+        </div>
+      </div>
+
+      <div class="event-card" data-category="Cultural">
+        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=500&q=60" alt="Beat the Street">
+        <div class="info">
+          <span class="tag">Cultural Fest</span>
+          <h3>Beat the Street</h3>
+          <p>The annual inter-college dance face-off. High energy, creativity, and the spirit of Chitkara on stage.</p>
+          <p class="event-date-loc">📅 28 June 2026 &nbsp; 📍 Main Auditorium</p>
+          <a href="forms.html" class="register-btn">Register Now →</a>
+          <a href="event-detail.html?id=beatstreet" class="card-link">View Details →</a>
+        </div>
+      </div>
+
+      <div class="event-card" data-category="Gaming">
+        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=500&q=60" alt="Cyber Strike">
+        <div class="info">
+          <span class="tag">Gaming Arena</span>
+          <h3>Cyber Strike v3.0</h3>
+          <p>Valorant and BGMI tournament. Prove your skills and win from a prize pool of ₹50,000.</p>
+          <p class="event-date-loc">📅 10 July 2026 &nbsp; 📍 Gaming Zone, Block B</p>
+          <a href="forms.html" class="register-btn">Register Now →</a>
+          <a href="event-detail.html?id=cyberstrike" class="card-link">View Details →</a>
+        </div>
+      </div>
+
+      <!-- Groove Off 2026 replaces TEDx -->
+      <div class="event-card" data-category="Dance">
+        <img src="https://images.unsplash.com/photo-1535525153412-5a42439a210d?auto=format&fit=crop&w=500&q=60" alt="Groove Off 2026">
+        <div class="info">
+          <span class="tag">Dance Competition</span>
+          <h3>Groove Off 2026</h3>
+          <p>Solo, duet and group categories across every genre — hip-hop to classical. ₹40,000 prize pool.</p>
+          <p class="event-date-loc">📅 20 Aug 2026 &nbsp; 📍 Main Auditorium</p>
+          <a href="forms.html" class="register-btn">Register Now →</a>
+          <a href="event-detail.html?id=grooveoff" class="card-link">View Details →</a>
+        </div>
+      </div>
+
+      <div class="event-card" data-category="Cultural">
+        <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=500&q=60" alt="Freshers">
+        <div class="info">
+          <span class="tag">Cultural Fest</span>
+          <h3>Freshers' Night 2026</h3>
+          <p>Welcome the new batch with performances, crowning, and the biggest DJ night of the semester.</p>
+          <p class="event-date-loc">📅 5 Sept 2026 &nbsp; 📍 Open Air Theatre</p>
+          <a href="forms.html" class="register-btn">Register Now →</a>
+          <a href="event-detail.html?id=freshers" class="card-link">View Details →</a>
+        </div>
+      </div>
+
+      <div class="event-card" data-category="Hackathon">
+        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=500&q=60" alt="CodeSprint">
+        <div class="info">
+          <span class="tag">Hackathon</span>
+          <h3>CodeSprint – DSA Championship</h3>
+          <p>Speed coding. 5 rounds. From easy greedy to hard DP. Only the sharpest minds survive.</p>
+          <p class="event-date-loc">📅 18 Sept 2026 &nbsp; 📍 CS Lab, Block A</p>
+          <a href="forms.html" class="register-btn">Register Now →</a>
+          <a href="event-detail.html?id=hackmatrix" class="card-link">View Details →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="footer-top">
+      <h2>College Fest</h2>
+      <p>Fun .. Learn .. Repeat</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="upcoming.html">Upcoming Events</a></li>
+          <li><a href="past.html">Past Events</a></li>
+          <li><a href="forms.html">Register</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <p>techmanagement@chitkara.edu.in</p>
+        <p>+91 123xxx7890</p>
+      </div>
+      <div class="footer-col">
+        <h3>Venue</h3>
+        <p><a href="https://www.google.com/maps/place/Exploretorium+Chitkara+university/@30.515806,76.6543526,17z" target="_blank">Exploratorium</a></p>
+        <p><a href="https://www.google.com/maps/place/Chitkara+University/@30.5160864,76.6549069,17z" target="_blank">Chitkara College Campus</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 College Fest &mdash; Chitkara University</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="upcoming.js"></script>
+
+</body>
+</html>

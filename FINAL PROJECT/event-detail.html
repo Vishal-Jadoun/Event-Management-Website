@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Detail – Chitkara University</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="top-bar">
+    Forms are out –
+    <a href="forms.html">Enquire Now</a>
+  </div>
+
+  <header>
+    <div class="info-bar">
+      <a class="campus" href="https://www.google.com/maps/place/Chitkara+University/@30.5160865,76.6572029,17z" target="_blank">Punjab Campus</a>
+      <a class="campus" href="https://www.google.com/maps/place/CHITKARA+UNIVERSITY,+BADDI/@30.8773385,76.8697595,17z" target="_blank">Baddi Campus</a>
+      <span class="portal">Student Clubs Portal</span>
+      <button class="btn" onclick="openLogin()">Login</button>
+    </div>
+    <div class="mainhead">
+      <img src="https://course.testpad.chitkara.edu.in/icons/chitkara.png" class="logo" alt="logo">
+      <div class="text">
+        <h1>CHITKARA UNIVERSITY</h1>
+        <p class="tagline">Explore Your Potential</p>
+        <p class="tag">Event Info and Management</p>
+        <p class="sub">All clubs &bull; All events &bull; One place</p>
+      </div>
+      <nav>
+        <ul id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="upcoming.html">Upcoming</a></li>
+          <li><a href="past.html">Past Events</a></li>
+          <li><a href="forms.html">Stall Forms</a></li>
+          <li><a href="https://www.chitkara.edu.in/" target="_blank">About</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- login modal -->
+  <div id="login-overlay" class="login-overlay">
+    <div class="login-box">
+      <button class="login-close" onclick="closeLogin()">&#10005;</button>
+      <h2>Student Login</h2>
+      <p>Enter your credentials to continue</p>
+      <input type="email" id="login-email" placeholder="Student Email" />
+      <input type="password" id="login-password" placeholder="Password" />
+      <button class="login-submit" onclick="doLogin()">Login</button>
+      <div id="login-error" class="login-error"></div>
+    </div>
+  </div>
+
+  <div id="event-content">
+    <p class="loading-msg">Loading event...</p>
+  </div>
+
+  <footer id="contact">
+    <div class="footer-top">
+      <h2>College Fest</h2>
+      <p>Fun .. Learn .. Repeat</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="upcoming.html">Upcoming Events</a></li>
+          <li><a href="past.html">Past Events</a></li>
+          <li><a href="forms.html">Register</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <p>techmanagement@chitkara.edu.in</p>
+        <p>+91 123xxx7890</p>
+      </div>
+      <div class="footer-col">
+        <h3>Venue</h3>
+        <p>Exploratorium, Chitkara University</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 College Fest &mdash; Chitkara University</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="event-detail.js"></script>
+
+</body>
+</html>

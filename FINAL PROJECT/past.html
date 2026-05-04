@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Past Events – Chitkara University</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="top-bar">
+    Forms are out –
+    <a href="forms.html">Enquire Now</a>
+  </div>
+
+  <header>
+    <div class="info-bar">
+      <a class="campus" href="https://www.google.com/maps/place/Chitkara+University/@30.5160865,76.6572029,17z" target="_blank">Punjab Campus</a>
+      <a class="campus" href="https://www.google.com/maps/place/CHITKARA+UNIVERSITY,+BADDI/@30.8773385,76.8697595,17z" target="_blank">Baddi Campus</a>
+      <span class="portal">Student Clubs Portal</span>
+      <button class="btn" onclick="openLogin()">Login</button>
+    </div>
+    <div class="mainhead">
+      <img src="https://course.testpad.chitkara.edu.in/icons/chitkara.png" class="logo" alt="logo">
+      <div class="text">
+        <h1>CHITKARA UNIVERSITY</h1>
+        <p class="tagline">Explore Your Potential</p>
+        <p class="tag">Event Info and Management</p>
+        <p class="sub">All clubs &bull; All events &bull; One place</p>
+      </div>
+      <nav>
+        <ul id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="upcoming.html">Upcoming</a></li>
+          <li><a href="past.html">Past Events</a></li>
+          <li><a href="forms.html">Stall Forms</a></li>
+          <li><a href="https://www.chitkara.edu.in/" target="_blank">About</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- login modal -->
+  <div id="login-overlay" class="login-overlay">
+    <div class="login-box">
+      <button class="login-close" onclick="closeLogin()">&#10005;</button>
+      <h2>Student Login</h2>
+      <p>Enter your credentials to continue</p>
+      <input type="email" id="login-email" placeholder="Student Email" />
+      <input type="password" id="login-password" placeholder="Password" />
+      <button class="login-submit" onclick="doLogin()">Login</button>
+      <div id="login-error" class="login-error"></div>
+    </div>
+  </div>
+
+  <!-- hero-sm replaces inline style -->
+  <div class="hero hero-sm">
+    <h1 class="hero-page-title">Past Events &amp; Highlights</h1>
+    <p>Relive the moments that made Chitkara unforgettable.</p>
+  </div>
+
+  <div class="search-bar-wrap">
+    <input
+      type="text"
+      id="search-input"
+      placeholder="Search past events..."
+      oninput="searchEvents()"
+    >
+  </div>
+
+  <section class="full-section" id="past-events-section">
+    <span class="section-label">2025</span>
+    <h2 class="section-heading">Events This Year</h2>
+    <div class="past-scroll" id="scroll-2025">
+
+      <div class="past-card" data-name="hackmatrix 2025" onclick="window.location='event-detail.html?id=hackmatrix'">
+        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=500&q=60" alt="HackMatrix">
+        <div class="info">
+          <p class="year">March 2025</p>
+          <h4>HackMatrix 2025</h4>
+          <p>36-hour hackathon. 200+ participants. 42 projects. Theme: Smart Cities.</p>
+          <a href="event-detail.html?id=hackmatrix" class="card-link">See Highlights →</a>
+        </div>
+      </div>
+
+      <div class="past-card" data-name="rhythm riot dance fest" onclick="window.location='event-detail.html?id=rhythmriot'">
+        <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=500&q=60" alt="Rhythm Riot">
+        <div class="info">
+          <p class="year">Feb 2025</p>
+          <h4>Rhythm Riot – Dance Fest</h4>
+          <p>14 college teams. Crowd of 2000+. Ended with a DJ night no one forgot.</p>
+          <a href="event-detail.html?id=rhythmriot" class="card-link">See Highlights →</a>
+        </div>
+      </div>
+
+      <div class="past-card" data-name="cypher slam open mic rap" onclick="window.location='event-detail.html?id=cyphers'">
+        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=500&q=60" alt="Cypher Slam">
+        <div class="info">
+          <p class="year">Jan 2025</p>
+          <h4>Cypher Slam</h4>
+          <p>Open mic meets rap battle. 60 poets and spoken word artists took the stage.</p>
+          <a href="event-detail.html?id=cyphers" class="card-link">See Highlights →</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- section-label-spaced replaces inline style -->
+    <span class="section-label-spaced">2024</span>
+    <h2 class="section-heading">Events from 2024</h2>
+    <div class="past-scroll" id="scroll-2024">
+
+      <div class="past-card" data-name="cyber strike v2 valorant bgmi gaming" onclick="window.location='event-detail.html?id=cyberstrike'">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=500&q=60" alt="Cyber Strike v2">
+        <div class="info">
+          <p class="year">Dec 2024</p>
+          <h4>Cyber Strike v2.0</h4>
+          <p>Valorant + BGMI dual-tournament. ₹40,000 prize pool. 300 registered players.</p>
+          <a href="event-detail.html?id=cyberstrike" class="card-link">See Highlights →</a>
+        </div>
+      </div>
+
+      <div class="past-card" data-name="tedx chitkara talks speakers" onclick="window.location='event-detail.html?id=tedx'">
+        <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=500&q=60" alt="TEDx">
+        <div class="info">
+          <p class="year">Nov 2024</p>
+          <h4>TEDx Chitkara 2024</h4>
+          <p>8 speakers. AI ethics to mental health. Sold out in 3 hours.</p>
+          <a href="event-detail.html?id=tedx" class="card-link">See Highlights →</a>
+        </div>
+      </div>
+
+      <div class="past-card" data-name="codesprint dsa hackathon coding" onclick="window.location='event-detail.html?id=hackmatrix'">
+        <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=500&q=60" alt="CodeSprint">
+        <div class="info">
+          <p class="year">Sep 2024</p>
+          <h4>CodeSprint – DSA Hackathon</h4>
+          <p>Speed coding. 5 rounds. 120 participants. Easy greedy to hard DP.</p>
+          <a href="event-detail.html?id=hackmatrix" class="card-link">See Highlights →</a>
+        </div>
+      </div>
+
+      <div class="past-card" data-name="freshers night 2024 party" onclick="window.location='event-detail.html?id=freshers'">
+        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=500&q=60" alt="Freshers">
+        <div class="info">
+          <p class="year">Jul 2024</p>
+          <h4>Freshers' Night 2024</h4>
+          <p>Performances, crowning and the first big night for batch 2024.</p>
+          <a href="event-detail.html?id=freshers" class="card-link">See Highlights →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div id="no-results" class="no-results-msg">
+    No events found. Try a different search.
+  </div>
+
+  <footer id="contact">
+    <div class="footer-top">
+      <h2>College Fest</h2>
+      <p>Fun .. Learn .. Repeat</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="upcoming.html">Upcoming Events</a></li>
+          <li><a href="past.html">Past Events</a></li>
+          <li><a href="forms.html">Register</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <p>techmanagement@chitkara.edu.in</p>
+        <p>+91 123xxx7890</p>
+      </div>
+      <div class="footer-col">
+        <h3>Venue</h3>
+        <p><a href="https://www.google.com/maps/place/Exploretorium+Chitkara+university/@30.515806,76.6543526,17z" target="_blank">Exploratorium</a></p>
+        <p><a href="https://www.google.com/maps/place/Chitkara+University/@30.5160864,76.6549069,17z" target="_blank">Chitkara College Campus</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 College Fest &mdash; Chitkara University</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="past.js"></script>
+
+</body>
+</html>
