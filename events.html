@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse all upcoming events on EventHub — technology, workshops, cultural, business, wellness, and more." />
+  <title>Browse Events – EventHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="EventHub home">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="6" fill="currentColor"/>
+          <path d="M7 10h14M7 14h10M7 18h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        EventHub
+      </a>
+      <nav class="navbar__nav" role="navigation">
+        <a href="index.html">Home</a>
+        <a href="events.html">Events</a>
+        <a href="create-event.html">Create Event</a>
+        <a href="register.html">Register</a>
+      </nav>
+      <div class="navbar__spacer"></div>
+      <div class="navbar__actions">
+        <a href="register.html" class="btn btn--outline btn--sm">Register</a>
+        <a href="create-event.html" class="btn btn--primary btn--sm">+ Create Event</a>
+      </div>
+      <button class="navbar__toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="container">
+      <h1 class="page-header__title">Upcoming Events</h1>
+      <p class="page-header__subtitle">Discover, register, and attend events that inspire you</p>
+    </div>
+  </div>
+
+  <!-- EVENTS LISTING -->
+  <section class="section" aria-labelledby="events-heading">
+    <div class="container">
+
+      <!-- Search & Sort Bar -->
+      <div class="search-bar" role="search">
+        <div class="search-bar__input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-bar__input"
+            placeholder="Search events by name, topic, or location…"
+            aria-label="Search events"
+            autocomplete="off"
+          />
+        </div>
+        <div class="search-bar__divider" aria-hidden="true"></div>
+        <div class="form-select-wrap" style="flex-shrink:0;">
+          <select id="sort-select" class="search-bar__select" aria-label="Sort events">
+            <option value="date-asc">Date: Soonest First</option>
+            <option value="date-desc">Date: Latest First</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Filter Tags -->
+      <div class="filter-tags" role="group" aria-label="Filter by category">
+        <button class="filter-tag active" data-filter="All">All Events</button>
+        <button class="filter-tag" data-filter="Technology">Technology</button>
+        <button class="filter-tag" data-filter="Workshop">Workshop</button>
+        <button class="filter-tag" data-filter="Cultural">Cultural</button>
+        <button class="filter-tag" data-filter="Business">Business</button>
+        <button class="filter-tag" data-filter="Wellness">Wellness</button>
+      </div>
+
+      <!-- Results count -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:2rem;margin-bottom:.5rem;flex-wrap:wrap;gap:.5rem;">
+        <p id="events-count" style="font-size:.9rem;color:var(--text-muted);font-weight:600;"></p>
+        <a href="create-event.html" class="btn btn--outline btn--sm">+ Host an Event</a>
+      </div>
+
+      <!-- Events Grid -->
+      <div class="events-grid" id="events-grid" aria-live="polite" aria-label="Events list">
+        <!-- Injected by JS -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner" aria-labelledby="cta-heading">
+    <div class="container cta-banner__inner">
+      <h2 class="cta-banner__title" id="cta-heading">Don't See Your Event?</h2>
+      <p class="cta-banner__sub">Create your own event and share it with thousands of participants.</p>
+      <div class="cta-banner__actions">
+        <a href="create-event.html" class="btn btn--primary btn--lg">Create Event Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="footer__logo">
+            <svg viewBox="0 0 28 28" fill="none" width="26" height="26" aria-hidden="true">
+              <rect width="28" height="28" rx="6" fill="#4f46e5"/>
+              <path d="M7 10h14M7 14h10M7 18h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            EventHub
+          </div>
+          <p class="footer__desc">A modern event management platform built by Vishal, Yuvraj, and Aditya.</p>
+        </div>
+        <div>
+          <div class="footer__heading">Platform</div>
+          <ul class="footer__links">
+            <li><a href="events.html">Browse Events</a></li>
+            <li><a href="create-event.html">Create Event</a></li>
+            <li><a href="register.html">Register</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__heading">Categories</div>
+          <ul class="footer__links">
+            <li><a href="events.html">Technology</a></li>
+            <li><a href="events.html">Workshops</a></li>
+            <li><a href="events.html">Cultural</a></li>
+            <li><a href="events.html">Business</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__heading">About</div>
+          <ul class="footer__links">
+            <li><a href="index.html#team">Our Team</a></li>
+            <li><a href="index.html#features">Features</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2025 EventHub. Built by Vishal, Yuvraj &amp; Aditya.</span>
+        <span>Responsive · Accessible · Modern</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top"></button>
+  <script src="js/main.js"></script>
+</body>
+</html>

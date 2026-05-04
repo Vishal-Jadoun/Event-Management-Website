@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="EventHub – A modern platform for organizing and managing events. Browse, register, and create events seamlessly." />
+  <title>EventHub – Event Management Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="EventHub home">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="6" fill="currentColor"/>
+          <path d="M7 10h14M7 14h10M7 18h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        EventHub
+      </a>
+      <nav class="navbar__nav" role="navigation">
+        <a href="index.html">Home</a>
+        <a href="events.html">Events</a>
+        <a href="create-event.html">Create Event</a>
+        <a href="register.html">Register</a>
+      </nav>
+      <div class="navbar__spacer"></div>
+      <div class="navbar__actions">
+        <a href="register.html" class="btn btn--outline btn--sm">Register</a>
+        <a href="create-event.html" class="btn btn--primary btn--sm">+ Create Event</a>
+      </div>
+      <button class="navbar__toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <span class="hero__eyebrow">
+          <svg viewBox="0 0 16 16" fill="currentColor" width="12" height="12" aria-hidden="true"><path d="M8 1l1.85 3.75 4.15.6-3 2.93.71 4.13L8 10.35 4.29 12.41 5 8.28 2 5.35l4.15-.6z"/></svg>
+          Modern Event Management
+        </span>
+        <h1 class="hero__title" id="hero-heading">
+          Organize &amp; Manage<br />
+          <span>Events Seamlessly</span>
+        </h1>
+        <p class="hero__subtitle">
+          EventHub is your all-in-one platform for creating, scheduling, and managing events.
+          From college fests to corporate seminars — we make every event extraordinary.
+        </p>
+        <div class="hero__actions">
+          <a href="events.html" class="btn btn--primary btn--lg">Browse Events</a>
+          <a href="create-event.html" class="btn btn--outline btn--lg" style="color:#c7d2fe;border-color:#c7d2fe;">Create an Event</a>
+        </div>
+        <div class="hero__stats">
+          <div>
+            <div class="hero__stat-value" data-counter="1200" data-suffix="+">0+</div>
+            <div class="hero__stat-label">Events Hosted</div>
+          </div>
+          <div>
+            <div class="hero__stat-value" data-counter="45000" data-suffix="+">0+</div>
+            <div class="hero__stat-label">Participants</div>
+          </div>
+          <div>
+            <div class="hero__stat-value" data-counter="98" data-suffix="%">0%</div>
+            <div class="hero__stat-label">Satisfaction Rate</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <!-- Floating event preview cards -->
+        <div class="hero-card">
+          <div class="hero-card__header">
+            <div class="hero-card__icon hero-card__icon--blue">🎤</div>
+            <div>
+              <div class="hero-card__title">TechSummit 2025</div>
+              <div class="hero-card__meta">June 15 • Mumbai</div>
+            </div>
+          </div>
+          <div class="hero-card__footer">
+            <span>342 registered</span>
+            <span class="hero-card__spots">158 spots left</span>
+          </div>
+        </div>
+
+        <div class="hero-card" style="margin-left:2rem;">
+          <div class="hero-card__header">
+            <div class="hero-card__icon hero-card__icon--purple">🎨</div>
+            <div>
+              <div class="hero-card__title">Design Thinking Workshop</div>
+              <div class="hero-card__meta">June 22 • Pune</div>
+            </div>
+          </div>
+          <div class="hero-card__footer">
+            <span>48 registered</span>
+            <span class="hero-card__spots">12 spots left</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card__header">
+            <div class="hero-card__icon hero-card__icon--cyan">🎶</div>
+            <div>
+              <div class="hero-card__title">Annual Cultural Fest</div>
+              <div class="hero-card__meta">July 4 • Nagpur</div>
+            </div>
+          </div>
+          <div class="hero-card__footer">
+            <span>1,654 registered</span>
+            <span class="hero-card__spots">346 spots left</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STATS ROW ===================== -->
+  <div class="stats-row" aria-label="Platform statistics">
+    <div class="container">
+      <div class="stats-row__grid">
+        <div>
+          <div class="stats-row__value" data-counter="1200" data-suffix="+">1200+</div>
+          <div class="stats-row__label">Events Hosted</div>
+        </div>
+        <div>
+          <div class="stats-row__value" data-counter="45000" data-suffix="+">45000+</div>
+          <div class="stats-row__label">Participants</div>
+        </div>
+        <div>
+          <div class="stats-row__value" data-counter="320" data-suffix="+">320+</div>
+          <div class="stats-row__label">Organizers</div>
+        </div>
+        <div>
+          <div class="stats-row__value" data-counter="98" data-suffix="%">98%</div>
+          <div class="stats-row__label">Satisfaction Rate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FEATURED EVENTS ===================== -->
+  <section class="section" aria-labelledby="featured-heading">
+    <div class="container">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:0;">
+        <div>
+          <span class="section-label">Upcoming Events</span>
+          <h2 class="section-title" id="featured-heading">Featured Events</h2>
+          <p class="section-subtitle">Hand-picked events happening soon. Don't miss your chance to participate.</p>
+        </div>
+        <a href="events.html" class="btn btn--outline">View All Events →</a>
+      </div>
+      <div class="events-grid" id="featured-events-grid">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOW IT WORKS ===================== -->
+  <section class="section section--alt" aria-labelledby="how-heading">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Simple Process</span>
+        <h2 class="section-title" id="how-heading">How EventHub Works</h2>
+        <p class="section-subtitle">Get started in minutes — whether you're organizing or attending.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-card__number">1</div>
+          <h3 class="step-card__title">Create Your Event</h3>
+          <p class="step-card__desc">Fill in your event details — name, date, venue, capacity, and description — and go live instantly.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-card__number">2</div>
+          <h3 class="step-card__title">Share &amp; Promote</h3>
+          <p class="step-card__desc">Your event appears on the platform for thousands of users. Share the link on social media to maximize reach.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-card__number">3</div>
+          <h3 class="step-card__title">Participants Register</h3>
+          <p class="step-card__desc">Attendees browse, discover, and register for your event with a simple, streamlined form.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-card__number">4</div>
+          <h3 class="step-card__title">Manage &amp; Coordinate</h3>
+          <p class="step-card__desc">Track registrations, send updates, manage schedules, and ensure smooth event execution — all from one place.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURES ===================== -->
+  <section class="section" aria-labelledby="features-heading">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Why EventHub?</span>
+        <h2 class="section-title" id="features-heading">Everything You Need</h2>
+        <p class="section-subtitle">Powerful features to simplify event planning and improve participant experience.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-card__icon" style="background:#ede9fe;">📅</div>
+          <div class="feature-card__body">
+            <h3>Event Scheduling</h3>
+            <p>Plan multi-day events with detailed schedules, time slots, speakers, and venue assignments.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon" style="background:#d1fae5;">📝</div>
+          <div class="feature-card__body">
+            <h3>Online Registration</h3>
+            <p>Paperless, hassle-free registration with confirmation emails and digital tickets.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon" style="background:#cffafe;">📊</div>
+          <div class="feature-card__body">
+            <h3>Capacity Tracking</h3>
+            <p>Real-time seat availability with smart waitlist management to avoid overbooking.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon" style="background:#fef3c7;">🔍</div>
+          <div class="feature-card__body">
+            <h3>Smart Search &amp; Filter</h3>
+            <p>Find events by category, date, location, or keyword — quickly and accurately.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon" style="background:#fee2e2;">📱</div>
+          <div class="feature-card__body">
+            <h3>Fully Responsive</h3>
+            <p>Works flawlessly on desktops, tablets, and smartphones for maximum accessibility.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon" style="background:#f3e8ff;">🤝</div>
+          <div class="feature-card__body">
+            <h3>Team Collaboration</h3>
+            <p>Multiple organizers can collaborate on events, assign tasks, and coordinate together.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TEAM ===================== -->
+  <section class="section section--alt" aria-labelledby="team-heading">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Meet the Team</span>
+        <h2 class="section-title" id="team-heading">Built With Passion</h2>
+        <p class="section-subtitle">A collaborative effort by three dedicated developers committed to making event management effortless.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-card__avatar" style="background:linear-gradient(135deg,#4f46e5,#818cf8);">V</div>
+          <div class="team-card__name">Vishal Jadoun</div>
+          <div class="team-card__role">Full-Stack Developer &amp; Project Lead</div>
+          <div class="team-card__skills">
+            <span class="badge badge--primary">HTML/CSS</span>
+            <span class="badge badge--primary">JavaScript</span>
+            <span class="badge badge--info">Backend</span>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-card__avatar" style="background:linear-gradient(135deg,#7c3aed,#a855f7);">Y</div>
+          <div class="team-card__name">Yuvraj Singh</div>
+          <div class="team-card__role">Frontend Developer &amp; UI/UX Designer</div>
+          <div class="team-card__skills">
+            <span class="badge badge--primary">UI Design</span>
+            <span class="badge badge--success">React</span>
+            <span class="badge badge--warning">Figma</span>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-card__avatar" style="background:linear-gradient(135deg,#0369a1,#06b6d4);">A</div>
+          <div class="team-card__name">Aditya Verma</div>
+          <div class="team-card__role">Backend Developer &amp; Database Architect</div>
+          <div class="team-card__skills">
+            <span class="badge badge--info">Node.js</span>
+            <span class="badge badge--success">Database</span>
+            <span class="badge badge--primary">API</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA ===================== -->
+  <section class="cta-banner" aria-labelledby="cta-heading">
+    <div class="container cta-banner__inner">
+      <h2 class="cta-banner__title" id="cta-heading">Ready to Host Your Next Event?</h2>
+      <p class="cta-banner__sub">Join thousands of organizers who trust EventHub to make their events unforgettable.</p>
+      <div class="cta-banner__actions">
+        <a href="create-event.html" class="btn btn--primary btn--lg">Create Event Now</a>
+        <a href="events.html" class="btn btn--outline btn--lg" style="color:#c7d2fe;border-color:#c7d2fe;">Browse Events</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="footer__logo">
+            <svg viewBox="0 0 28 28" fill="none" width="26" height="26" aria-hidden="true">
+              <rect width="28" height="28" rx="6" fill="#4f46e5"/>
+              <path d="M7 10h14M7 14h10M7 18h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            EventHub
+          </div>
+          <p class="footer__desc">A modern event management platform built by Vishal, Yuvraj, and Aditya. Simplifying event organization for everyone.</p>
+        </div>
+        <div>
+          <div class="footer__heading">Platform</div>
+          <ul class="footer__links">
+            <li><a href="events.html">Browse Events</a></li>
+            <li><a href="create-event.html">Create Event</a></li>
+            <li><a href="register.html">Register</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__heading">Categories</div>
+          <ul class="footer__links">
+            <li><a href="events.html">Technology</a></li>
+            <li><a href="events.html">Workshops</a></li>
+            <li><a href="events.html">Cultural</a></li>
+            <li><a href="events.html">Business</a></li>
+            <li><a href="events.html">Wellness</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__heading">About</div>
+          <ul class="footer__links">
+            <li><a href="index.html#team">Our Team</a></li>
+            <li><a href="index.html#features">Features</a></li>
+            <li><a href="index.html#how-it-works">How It Works</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2025 EventHub. Built by Vishal, Yuvraj &amp; Aditya.</span>
+        <span>Responsive · Accessible · Modern</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top"></button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

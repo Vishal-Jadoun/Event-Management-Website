@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Register for an upcoming event on EventHub. Complete your registration in minutes." />
+  <title>Event Registration – EventHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="EventHub home">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="6" fill="currentColor"/>
+          <path d="M7 10h14M7 14h10M7 18h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        EventHub
+      </a>
+      <nav class="navbar__nav" role="navigation">
+        <a href="index.html">Home</a>
+        <a href="events.html">Events</a>
+        <a href="create-event.html">Create Event</a>
+        <a href="register.html">Register</a>
+      </nav>
+      <div class="navbar__spacer"></div>
+      <div class="navbar__actions">
+        <a href="create-event.html" class="btn btn--primary btn--sm">+ Create Event</a>
+      </div>
+      <button class="navbar__toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="container">
+      <h1 class="page-header__title">Event Registration</h1>
+      <p class="page-header__subtitle">Secure your spot — registration takes less than 2 minutes</p>
+    </div>
+  </div>
+
+  <!-- REGISTRATION FORM -->
+  <section class="form-page" aria-labelledby="reg-heading">
+    <div class="container">
+
+      <!-- Event summary injected by JS if coming from event-details -->
+      <div id="event-summary"></div>
+
+      <!-- Success confirmation (hidden by default) -->
+      <div id="reg-confirmation" style="display:none;" class="form-container" role="alert" aria-live="polite">
+        <div style="text-align:center;padding:2rem 1rem;">
+          <div style="font-size:4rem;margin-bottom:1.25rem;">🎉</div>
+          <h2 style="font-size:1.6rem;font-weight:800;margin-bottom:.5rem;">You're Registered!</h2>
+          <p style="color:var(--text-muted);margin-bottom:1.25rem;">
+            Hi <strong class="confirmation-name">there</strong>! Your registration for
+            <strong class="confirmation-event">this event</strong> is confirmed.
+          </p>
+          <div class="alert alert--success" style="justify-content:center;text-align:left;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>A confirmation email has been sent to your registered email address. Please keep it for reference.</span>
+          </div>
+          <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;">
+            <a href="events.html" class="btn btn--outline">Browse More Events</a>
+            <a href="index.html" class="btn btn--primary">Back to Home</a>
+          </div>
+        </div>
+      </div>
+
+      <form id="register-form" class="form-container" novalidate aria-labelledby="reg-heading">
+        <h2 class="form-title" id="reg-heading">Register for an Event</h2>
+        <p class="form-subtitle">All fields marked with <span style="color:var(--danger)">*</span> are required.</p>
+
+        <!-- Personal Information -->
+        <div class="form-section">
+          <div class="form-section__title">Personal Information</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="first-name">First Name <span>*</span></label>
+              <input
+                type="text"
+                id="first-name"
+                name="first-name"
+                class="form-input"
+                placeholder="e.g. Vishal"
+                required
+                autocomplete="given-name"
+              />
+              <span class="form-error">Please enter your first name.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="last-name">Last Name <span>*</span></label>
+              <input
+                type="text"
+                id="last-name"
+                name="last-name"
+                class="form-input"
+                placeholder="e.g. Jadoun"
+                required
+                autocomplete="family-name"
+              />
+              <span class="form-error">Please enter your last name.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address <span>*</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-input"
+                placeholder="you@example.com"
+                required
+                autocomplete="email"
+              />
+              <span class="form-error">Please enter a valid email address.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone Number <span>*</span></label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                class="form-input"
+                placeholder="+91 98765 43210"
+                required
+                autocomplete="tel"
+                pattern="[0-9+\s\-()]{7,15}"
+              />
+              <span class="form-error">Please enter a valid phone number.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="dob">Date of Birth</label>
+              <input
+                type="date"
+                id="dob"
+                name="dob"
+                class="form-input"
+                autocomplete="bday"
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gender">Gender</label>
+              <div class="form-select-wrap">
+                <select id="gender" name="gender" class="form-select form-input" autocomplete="sex">
+                  <option value="">Select gender</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="non-binary">Non-binary</option>
+                  <option value="prefer-not">Prefer not to say</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Selection -->
+        <div class="form-section">
+          <div class="form-section__title">Event Selection</div>
+          <div class="form-grid">
+            <div class="form-group col-span-2">
+              <label class="form-label" for="event-select">Select Event <span>*</span></label>
+              <div class="form-select-wrap">
+                <select id="event-select" name="event-select" class="form-select form-input events-select" required>
+                  <option value="">-- Choose an event --</option>
+                </select>
+              </div>
+              <span class="form-error">Please select an event to register for.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ticket-type">Ticket Type <span>*</span></label>
+              <div class="form-select-wrap">
+                <select id="ticket-type" name="ticket-type" class="form-select form-input" required>
+                  <option value="">-- Select ticket --</option>
+                  <option value="general">General Admission</option>
+                  <option value="student">Student (with ID)</option>
+                  <option value="vip">VIP Pass</option>
+                </select>
+              </div>
+              <span class="form-error">Please select a ticket type.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="num-tickets">Number of Tickets <span>*</span></label>
+              <input
+                type="number"
+                id="num-tickets"
+                name="num-tickets"
+                class="form-input"
+                value="1"
+                min="1"
+                max="10"
+                required
+              />
+              <span class="form-hint">Maximum 10 tickets per registration.</span>
+              <span class="form-error">Please enter a valid ticket count (1–10).</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Professional Details -->
+        <div class="form-section">
+          <div class="form-section__title">Professional Details <span style="font-size:.8rem;font-weight:400;color:var(--text-muted);">(Optional)</span></div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="organization">Organization / College</label>
+              <input
+                type="text"
+                id="organization"
+                name="organization"
+                class="form-input"
+                placeholder="e.g. ABC University"
+                autocomplete="organization"
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="designation">Designation / Year</label>
+              <input
+                type="text"
+                id="designation"
+                name="designation"
+                class="form-input"
+                placeholder="e.g. 3rd Year Engineering"
+              />
+            </div>
+            <div class="form-group col-span-2">
+              <label class="form-label" for="how-heard">How did you hear about this event?</label>
+              <div class="form-select-wrap">
+                <select id="how-heard" name="how-heard" class="form-select form-input">
+                  <option value="">Select source</option>
+                  <option value="social">Social Media</option>
+                  <option value="friend">Friend / Colleague</option>
+                  <option value="email">Email Newsletter</option>
+                  <option value="website">Website / Search</option>
+                  <option value="poster">Poster / Flyer</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group col-span-2">
+              <label class="form-label" for="special-req">Special Requirements / Accessibility Needs</label>
+              <textarea
+                id="special-req"
+                name="special-req"
+                class="form-textarea"
+                placeholder="e.g. Wheelchair access, dietary restrictions, etc."
+                rows="3"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Consent -->
+        <div class="form-section">
+          <div class="form-section__title">Consent &amp; Agreement</div>
+          <div class="form-checkbox-group">
+            <label class="form-checkbox">
+              <input type="checkbox" id="terms" name="terms" required />
+              <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>. <span style="color:var(--danger)">*</span></span>
+            </label>
+            <label class="form-checkbox">
+              <input type="checkbox" id="refund" name="refund" />
+              <span>I understand the <a href="#">refund and cancellation policy</a>.</span>
+            </label>
+            <label class="form-checkbox">
+              <input type="checkbox" id="newsletter" name="newsletter" />
+              <span>I'd like to receive updates about upcoming events and newsletters.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <a href="events.html" class="btn btn--ghost">Cancel</a>
+          <button type="submit" class="btn btn--primary btn--lg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Complete Registration
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="footer__logo">
+            <svg viewBox="0 0 28 28" fill="none" width="26" height="26" aria-hidden="true">
+              <rect width="28" height="28" rx="6" fill="#4f46e5"/>
+              <path d="M7 10h14M7 14h10M7 18h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            EventHub
+          </div>
+          <p class="footer__desc">A modern event management platform built by Vishal, Yuvraj, and Aditya.</p>
+        </div>
+        <div>
+          <div class="footer__heading">Platform</div>
+          <ul class="footer__links">
+            <li><a href="events.html">Browse Events</a></li>
+            <li><a href="create-event.html">Create Event</a></li>
+            <li><a href="register.html">Register</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__heading">Categories</div>
+          <ul class="footer__links">
+            <li><a href="events.html">Technology</a></li>
+            <li><a href="events.html">Workshops</a></li>
+            <li><a href="events.html">Cultural</a></li>
+            <li><a href="events.html">Business</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__heading">About</div>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#team">Our Team</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2025 EventHub. Built by Vishal, Yuvraj &amp; Aditya.</span>
+        <span>Responsive · Accessible · Modern</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top"></button>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Create and publish your event on EventHub. Fill in the details and go live in minutes." />
+  <title>Create Event – EventHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="EventHub home">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="6" fill="currentColor"/>
+          <path d="M7 10h14M7 14h10M7 18h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        EventHub
+      </a>
+      <nav class="navbar__nav" role="navigation">
+        <a href="index.html">Home</a>
+        <a href="events.html">Events</a>
+        <a href="create-event.html">Create Event</a>
+        <a href="register.html">Register</a>
+      </nav>
+      <div class="navbar__spacer"></div>
+      <div class="navbar__actions">
+        <a href="register.html" class="btn btn--outline btn--sm">Register</a>
+        <a href="create-event.html" class="btn btn--primary btn--sm">+ Create Event</a>
+      </div>
+      <button class="navbar__toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="container">
+      <h1 class="page-header__title">Create an Event</h1>
+      <p class="page-header__subtitle">Fill in the details below and publish your event to thousands of participants</p>
+    </div>
+  </div>
+
+  <!-- CREATE EVENT FORM -->
+  <section class="form-page" aria-labelledby="create-heading">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:2rem;align-items:start;" id="create-layout">
+
+        <!-- Main Form -->
+        <form id="create-event-form" class="form-container" novalidate aria-labelledby="create-heading" style="max-width:none;">
+          <h2 class="form-title" id="create-heading">Event Details</h2>
+          <p class="form-subtitle">Fields marked with <span style="color:var(--danger)">*</span> are required.</p>
+
+          <!-- Basic Information -->
+          <div class="form-section">
+            <div class="form-section__title">Basic Information</div>
+            <div class="form-grid">
+              <div class="form-group col-span-2">
+                <label class="form-label" for="event-title">Event Title <span>*</span></label>
+                <input
+                  type="text"
+                  id="event-title"
+                  name="event-title"
+                  class="form-input"
+                  placeholder="e.g. Annual Tech Conference 2025"
+                  required
+                  maxlength="120"
+                />
+                <span class="form-hint">Max 120 characters. Make it descriptive and engaging.</span>
+                <span class="form-error">Please enter an event title.</span>
+              </div>
+              <div class="form-group col-span-2">
+                <label class="form-label" for="event-desc">Description <span>*</span></label>
+                <textarea
+                  id="event-desc"
+                  name="event-desc"
+                  class="form-textarea"
+                  placeholder="Describe your event — what it is about, who should attend, what participants can expect…"
+                  required
+                  rows="5"
+                  minlength="50"
+                ></textarea>
+                <span class="form-hint">Minimum 50 characters. A good description attracts more participants.</span>
+                <span class="form-error">Please provide a description (at least 50 characters).</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="event-category">Category <span>*</span></label>
+                <div class="form-select-wrap">
+                  <select id="event-category" name="event-category" class="form-select form-input" required>
+                    <option value="">Select category</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Workshop">Workshop</option>
+                    <option value="Cultural">Cultural</option>
+                    <option value="Business">Business</option>
+                    <option value="Wellness">Wellness</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Education">Education</option>
+                    <option value="Social">Social / Networking</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <span class="form-error">Please select a category.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="event-tags">Tags</label>
+                <input
+                  type="text"
+                  id="event-tags"
+                  name="event-tags"
+                  class="form-input"
+                  placeholder="e.g. AI, Cloud, Networking"
+                />
+                <span class="form-hint">Comma-separated keywords to help participants find your event.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Date & Time -->
+          <div class="form-section">
+            <div class="form-section__title">Date &amp; Time</div>
+            <div class="form-grid form-grid--3">
+              <div class="form-group">
+                <label class="form-label" for="start-date">Start Date <span>*</span></label>
+                <input type="date" id="start-date" name="start-date" class="form-input" required />
+                <span class="form-error">Please select a start date.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="start-time">Start Time <span>*</span></label>
+                <input type="time" id="start-time" name="start-time" class="form-input" required />
+                <span class="form-error">Please select a start time.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="end-time">End Time <span>*</span></label>
+                <input type="time" id="end-time" name="end-time" class="form-input" required />
+                <span class="form-error">Please select an end time.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="end-date">End Date</label>
+                <input type="date" id="end-date" name="end-date" class="form-input" />
+                <span class="form-hint">For multi-day events only.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="timezone">Timezone</label>
+                <div class="form-select-wrap">
+                  <select id="timezone" name="timezone" class="form-select form-input">
+                    <option value="IST">IST (UTC+5:30)</option>
+                    <option value="UTC">UTC</option>
+                    <option value="EST">EST (UTC-5)</option>
+                    <option value="PST">PST (UTC-8)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-deadline">Registration Deadline</label>
+                <input type="date" id="reg-deadline" name="reg-deadline" class="form-input" />
+                <span class="form-hint">Defaults to event start date.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Location -->
+          <div class="form-section">
+            <div class="form-section__title">Location</div>
+            <div style="margin-bottom:1rem;">
+              <div class="form-radio-group">
+                <label class="form-radio">
+                  <input type="radio" name="event-mode" value="in-person" checked id="mode-inperson" />
+                  In-Person
+                </label>
+                <label class="form-radio">
+                  <input type="radio" name="event-mode" value="online" id="mode-online" />
+                  Online / Virtual
+                </label>
+                <label class="form-radio">
+                  <input type="radio" name="event-mode" value="hybrid" id="mode-hybrid" />
+                  Hybrid
+                </label>
+              </div>
+            </div>
+            <div class="form-grid" id="location-fields">
+              <div class="form-group col-span-2">
+                <label class="form-label" for="venue-name">Venue Name <span>*</span></label>
+                <input
+                  type="text"
+                  id="venue-name"
+                  name="venue-name"
+                  class="form-input"
+                  placeholder="e.g. Convention Centre, Hall A"
+                  required
+                />
+                <span class="form-error">Please enter the venue name.</span>
+              </div>
+              <div class="form-group col-span-2">
+                <label class="form-label" for="address">Address <span>*</span></label>
+                <input
+                  type="text"
+                  id="address"
+                  name="address"
+                  class="form-input"
+                  placeholder="Street address"
+                  required
+                  autocomplete="street-address"
+                />
+                <span class="form-error">Please enter the venue address.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="city">City <span>*</span></label>
+                <input
+                  type="text"
+                  id="city"
+                  name="city"
+                  class="form-input"
+                  placeholder="e.g. Mumbai"
+                  required
+                  autocomplete="address-level2"
+                />
+                <span class="form-error">Please enter the city.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="state">State</label>
+                <input
+                  type="text"
+                  id="state"
+                  name="state"
+                  class="form-input"
+                  placeholder="e.g. Maharashtra"
+                  autocomplete="address-level1"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Capacity & Pricing -->
+          <div class="form-section">
+            <div class="form-section__title">Capacity &amp; Pricing</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="capacity">Total Capacity <span>*</span></label>
+                <input
+                  type="number"
+                  id="capacity"
+                  name="capacity"
+                  class="form-input"
+                  placeholder="e.g. 200"
+                  min="1"
+                  required
+                />
+                <span class="form-error">Please enter the event capacity.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ticket-price">Ticket Price (₹)</label>
+                <input
+                  type="number"
+                  id="ticket-price"
+                  name="ticket-price"
+                  class="form-input"
+                  placeholder="0 for free event"
+                  min="0"
+                  value="0"
+                />
+                <span class="form-hint">Enter 0 for a free event.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ticket-limit">Max Tickets per Person</label>
+                <input
+                  type="number"
+                  id="ticket-limit"
+                  name="ticket-limit"
+                  class="form-input"
+                  placeholder="e.g. 5"
+                  min="1"
+                  value="5"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="early-bird-price">Early Bird Price (₹)</label>
+                <input
+                  type="number"
+                  id="early-bird-price"
+                  name="early-bird-price"
+                  class="form-input"
+                  placeholder="Optional"
+                  min="0"
+                />
+                <span class="form-hint">Optional discounted price for early registrations.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Organizer Info -->
+          <div class="form-section">
+            <div class="form-section__title">Organizer Information</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="org-name">Organizer Name <span>*</span></label>
+                <input
+                  type="text"
+                  id="org-name"
+                  name="org-name"
+                  class="form-input"
+                  placeholder="e.g. Tech Society"
+                  required
+                />
+                <span class="form-error">Please enter the organizer name.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="org-email">Contact Email <span>*</span></label>
+                <input
+                  type="email"
+                  id="org-email"
+                  name="org-email"
+                  class="form-input"
+                  placeholder="organizer@example.com"
+                  required
+                  autocomplete="email"
+                />
+                <span class="form-error">Please enter a valid contact email.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="org-phone">Contact Phone</label>
+                <input
+                  type="tel"
+                  id="org-phone"
+                  name="org-phone"
+                  class="form-input"
+                  placeholder="+91 98765 43210"
+                  autocomplete="tel"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="org-website">Event Website</label>
+                <input
+                  type="url"
+                  id="org-website"
+                  name="org-website"
+                  class="form-input"
+                  placeholder="https://yourevent.com"
+                  autocomplete="url"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Settings -->
+          <div class="form-section">
+            <div class="form-section__title">Additional Settings</div>
+            <div class="form-checkbox-group">
+              <label class="form-checkbox">
+                <input type="checkbox" id="allow-waitlist" name="allow-waitlist" checked />
+                <span>Enable waitlist when event is full</span>
+              </label>
+              <label class="form-checkbox">
+                <input type="checkbox" id="approval-required" name="approval-required" />
+                <span>Require organizer approval for registrations</span>
+              </label>
+              <label class="form-checkbox">
+                <input type="checkbox" id="send-reminders" name="send-reminders" checked />
+                <span>Send email reminders to registered participants</span>
+              </label>
+              <label class="form-checkbox">
+                <input type="checkbox" id="public-event" name="public-event" checked />
+                <span>List this event publicly on EventHub</span>
+              </label>
+              <label class="form-checkbox">
+                <input type="checkbox" id="terms-organizer" name="terms-organizer" required />
+                <span>I agree to the <a href="#">organizer terms</a> and confirm I have the rights to host this event. <span style="color:var(--danger)">*</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn--ghost" onclick="history.back()">Cancel</button>
+            <button type="button" class="btn btn--outline" id="save-draft-btn">Save as Draft</button>
+            <button type="submit" class="btn btn--primary btn--lg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Publish Event
+            </button>
+          </div>
+        </form>
+
+        <!-- Preview Sidebar -->
+        <aside aria-label="Event preview" id="event-preview-sidebar">
+          <div class="form-container" style="max-width:none;position:sticky;top:5rem;">
+            <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;">Event Preview</h3>
+            <div style="background:linear-gradient(135deg,#1e1b4b,#4f46e5);border-radius:var(--radius-md);height:140px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+              <div style="color:rgba(255,255,255,.5);font-size:3rem;">🎉</div>
+            </div>
+            <h4 id="preview-title" style="font-size:1rem;font-weight:700;margin-bottom:.5rem;color:var(--text);">Your Event Title</h4>
+            <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:1rem;line-height:1.5;">Complete the form to see a live preview of your event listing.</p>
+            <div style="display:flex;flex-direction:column;gap:.5rem;font-size:.82rem;color:var(--text-muted);">
+              <div style="display:flex;gap:.5rem;align-items:center;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" style="color:var(--primary)" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span id="preview-date">Date TBD</span>
+              </div>
+              <div style="display:flex;gap:.5rem;align-items:center;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" style="color:var(--primary)" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span id="preview-venue">Venue TBD</span>
+              </div>
+            </div>
+            <hr style="border:none;border-top:1px solid var(--border);margin:1.25rem 0;" />
+            <div class="alert alert--info" style="font-size:.8rem;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span>Your event will be reviewed and published within minutes of submission.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="footer__logo">
+            <svg viewBox="0 0 28 28" fill="none" width="26" height="26" aria-hidden="true">
+              <rect width="28" height="28" rx="6" fill="#4f46e5"/>
+              <path d="M7 10h14M7 14h10M7 18h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            EventHub
+          </div>
+          <p class="footer__desc">A modern event management platform built by Vishal, Yuvraj, and Aditya.</p>
+        </div>
+        <div>
+          <div class="footer__heading">Platform</div>
+          <ul class="footer__links">
+            <li><a href="events.html">Browse Events</a></li>
+            <li><a href="create-event.html">Create Event</a></li>
+            <li><a href="register.html">Register</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__heading">Categories</div>
+          <ul class="footer__links">
+            <li><a href="events.html">Technology</a></li>
+            <li><a href="events.html">Workshops</a></li>
+            <li><a href="events.html">Cultural</a></li>
+            <li><a href="events.html">Business</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__heading">About</div>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#team">Our Team</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2025 EventHub. Built by Vishal, Yuvraj &amp; Aditya.</span>
+        <span>Responsive · Accessible · Modern</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top"></button>
+  <script src="js/main.js"></script>
+  <script>
+    // Live preview updates for create-event page
+    document.addEventListener('DOMContentLoaded', function() {
+      const dateInput  = document.getElementById('start-date');
+      const venueInput = document.getElementById('venue-name');
+      const cityInput  = document.getElementById('city');
+      const previewDate  = document.getElementById('preview-date');
+      const previewVenue = document.getElementById('preview-venue');
+
+      function updatePreview() {
+        if (dateInput && previewDate) {
+          previewDate.textContent = dateInput.value
+            ? new Date(dateInput.value).toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' })
+            : 'Date TBD';
+        }
+        if (venueInput && previewVenue) {
+          const city = cityInput ? cityInput.value : '';
+          previewVenue.textContent = [venueInput.value, city].filter(Boolean).join(', ') || 'Venue TBD';
+        }
+      }
+
+      [dateInput, venueInput, cityInput].forEach(el => {
+        if (el) el.addEventListener('input', updatePreview);
+      });
+
+      // Save draft button
+      const draftBtn = document.getElementById('save-draft-btn');
+      if (draftBtn) {
+        draftBtn.addEventListener('click', function() {
+          // Show a toast confirming draft is saved
+          const container = document.querySelector('.toast-container') || (() => {
+            const c = document.createElement('div');
+            c.className = 'toast-container';
+            document.body.appendChild(c);
+            return c;
+          })();
+          const toast = document.createElement('div');
+          toast.className = 'toast toast--info';
+          toast.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> <span>Draft saved successfully.</span>';
+          container.appendChild(toast);
+          setTimeout(() => { toast.style.opacity='0'; toast.style.transition='opacity .3s'; setTimeout(()=>toast.remove(),300); }, 3000);
+        });
+      }
+
+      // Responsive: stack sidebar below form on small screens
+      function handleResize() {
+        const layout = document.getElementById('create-layout');
+        const sidebar = document.getElementById('event-preview-sidebar');
+        if (!layout || !sidebar) return;
+        if (window.innerWidth < 900) {
+          layout.style.gridTemplateColumns = '1fr';
+          sidebar.style.display = 'none';
+        } else {
+          layout.style.gridTemplateColumns = '1fr 320px';
+          sidebar.style.display = 'block';
+        }
+      }
+      handleResize();
+      window.addEventListener('resize', handleResize);
+    });
+  </script>
+</body>
+</html>
